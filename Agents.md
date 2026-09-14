@@ -83,7 +83,7 @@ title: "论文标题"
 date: YYYY-MM-DD
 column: researches
 description: "一句话摘要，用作该文章页面的 meta description（首页论文列表不显示）"
-authors: "First Author, Hengyu Wang, Last Author"  # 只列核心作者即可；其中 Hengyu Wang 自动加粗
+authors: "First Author*, Hengyu Wang*, Last Author"  # 只列核心作者即可；其中 Hengyu Wang 自动加粗；共同一作用 * 标记
 venue: "会议/期刊/arXiv 信息"
 publication_url: "https://arxiv.org/abs/xxxx"       # 论文标题点击后跳转到该链接（新标签打开）
 theme: "研究主题"                                    # 可选：紫色分组小标题（同一 theme 的论文归为一组，仿原版）
