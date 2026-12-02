@@ -5,7 +5,6 @@ title: Hengyu Wang
 description: "Personal academic homepage of Hengyu Wang, an undergraduate student at Tongji University."
 ---
 
-<div class="reference-page">
   <table class="reference-table" role="presentation">
     <tbody>
       <tr>
@@ -14,7 +13,7 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
             <tbody>
               <tr>
                 <td class="intro-copy-cell">
-                  <p class="centered"><name>Hengyu Wang</name></p>
+                  <h1 id="intro" class="academic-title centered">Hengyu Wang</h1>
                   <p>
                     I am Hengyu Wang, an undergraduate student (enrolled in 2023) at the
                     School of Mathematical Sciences,
@@ -50,30 +49,37 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
             </tbody>
           </table>
 
+          {% if site.data.news.size > 0 %}
           <table class="reference-table section-table" role="presentation">
             <tbody>
               <tr>
                 <td>
-                  <heading>News</heading>
-                  <div class="news-scroller news-scroller--fade" role="region" aria-label="News">
-                    {% for post in site.posts limit: 8 %}
-                    <p>
-                      <span class="news-date">{{ post.date | date: '%Y/%m/%d' }}</span>
-                      — <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                      {% if post.column == 'researches' %} was added to my selected publications.{% endif %}
-                    </p>
+                  <h2 id="news" class="section-heading">News</h2>
+                  <ul class="news-scroller" aria-labelledby="news" tabindex="0">
+                    {% assign news_items = site.data.news | sort: 'date' | reverse %}
+                    {% for item in news_items limit: 8 %}
+                    {% assign news_url = item.url | strip %}
+                    <li>
+                      <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y/%m/%d' }}</time>
+                      {% if news_url != empty %}
+                      <a href="{{ news_url | relative_url | escape }}">{{ item.text | escape }}</a>
+                      {% else %}
+                      <span>{{ item.text | escape }}</span>
+                      {% endif %}
+                    </li>
                     {% endfor %}
-                  </div>
+                  </ul>
                 </td>
               </tr>
             </tbody>
           </table>
+          {% endif %}
 
           <table class="reference-table section-table" role="presentation">
             <tbody>
               <tr>
                 <td>
-                  <heading>Research (Selected Publications)</heading>
+                  <h2 id="researches" class="section-heading">Research (Selected Publications)</h2>
                 </td>
               </tr>
             </tbody>
@@ -87,7 +93,7 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
               {% assign research_authors = post.authors | default: 'Hengyu Wang' %}
               {% if post.theme and post.theme != last_theme %}
               <tr class="research-theme-row">
-                <td colspan="2"><h2 class="research-theme">{{ post.theme }}</h2></td>
+                <td colspan="2"><h3 class="research-theme">{{ post.theme }}</h3></td>
               </tr>
               {% assign last_theme = post.theme %}
               {% endif %}
@@ -107,7 +113,7 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
                 </td>
                 {% endif %}
                 <td class="publication-copy-cell{% unless post.thumbnail %} publication-copy-cell--full{% endunless %}">
-                  <a href="{{ post.publication_url | default: post.url }}" {% if post.publication_url %}target="_blank" rel="noreferrer"{% endif %}>
+                  <a href="{{ post.publication_url | default: post.url | relative_url | escape }}" {% if post.publication_url %}target="_blank" rel="noreferrer"{% endif %}>
                     <papertitle>{{ post.title }}</papertitle>
                   </a>
                   <br>
@@ -127,7 +133,7 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
             <tbody>
               <tr>
                 <td>
-                  <heading>Notes</heading>
+                  <h2 id="notes" class="section-heading">Notes</h2>
                   {% assign note_posts = site.posts | where: 'column', 'notes' %}
                   {% for post in note_posts %}
                   {% assign note_title = post.title %}
@@ -147,7 +153,7 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
             <tbody>
               <tr>
                 <td>
-                  <heading>Daily</heading>
+                  <h2 id="daily" class="section-heading">Daily</h2>
                   {% assign daily_posts = site.posts | where: 'column', 'daily' %}
                   {% for post in daily_posts %}
                   {% assign daily_title = post.title %}
@@ -171,4 +177,3 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
       </tr>
     </tbody>
   </table>
-</div>

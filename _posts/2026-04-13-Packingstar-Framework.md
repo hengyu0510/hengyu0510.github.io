@@ -1,12 +1,11 @@
 ---
 layout: post
 title: "Packingstar Framework"
+article_title: "PackingStar：面向接吻数问题的博弈论强化学习框架"
 date: 2026-04-13
 column: notes
 description: "复旦大学Packingstar相关架构的笔记"
 ---
-
-# PackingStar：面向接吻数问题的博弈论强化学习框架
 
 >论文:[Finding Kissing Numbers with Game-theoretic Reinforcement Learning](https://arxiv.org/html/2511.13391v1)
 

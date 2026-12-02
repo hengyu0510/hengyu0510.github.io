@@ -6,7 +6,6 @@ column: notes
 description: "从两个经典的优化器Adam和Muon开始，简单聊一聊优化器"
 ---
 
-## From Adam to Muon
 相关参考文献和链接:
 >Adam: https://arxiv.org/pdf/1412.6980.pdf
 >Muon: https://arxiv.org/pdf/1802.05984.pdf

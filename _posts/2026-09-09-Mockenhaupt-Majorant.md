@@ -10,8 +10,6 @@ venue: "arXiv preprint · math.CA"
 theme: "AI4Math"
 ---
 
-# Mockenhaupt's Three-Term Hardy-Littlewood Majorant Conjecture
-
 **Authors:** Guancheng Pan, Chengsong You, **Hengyu Wang**, Junwei Zhou, Yongchao Chen
 
 **Preprint:** [arXiv:2609.09740](https://arxiv.org/abs/2609.09740)
@@ -19,10 +17,10 @@ theme: "AI4Math"
 ## Abstract
 
 This paper settles Mockenhaupt's three-term Hardy-Littlewood majorant conjecture on
-the torus: the norm-comparison inequality holds whenever \(2k < p < 2k+2\). The
-statement was previously known only for \(k \leq 5\); the authors give a single
-analytic proof valid for every \(k \geq 4\), settling all previously open cases
-\(k \geq 6\) and confirming the conjecture for all \(k \geq 0\). The argument
+the torus: the norm-comparison inequality holds whenever $2k < p < 2k+2$. The
+statement was previously known only for $k \leq 5$; the authors give a single
+analytic proof valid for every $k \geq 4$, settling all previously open cases
+$k \geq 6$ and confirming the conjecture for all $k \geq 0$. The argument
 reduces the comparison to resonant Fourier coefficients on the two-torus,
 represents them via triple-Bessel integrals after analytic continuation, and bounds
 the leading mode using Neumann's product formula together with the

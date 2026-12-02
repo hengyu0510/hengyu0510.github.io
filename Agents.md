@@ -105,7 +105,7 @@ thumbnail_hover: "/assets/images/xxx.mp4"           # 可选：hover 时淡入�
 {{ '/about.html' | relative_url }}
 ```
 
-`_layouts/default.html` 和 `_layouts/post.html` 里对部分旧文章标题/描述有基于 `page.path` 的特殊覆盖逻辑。改文章标题、路径或摘要时，要检查这些 Liquid 条件是否还需要保留。
+`_layouts/default.html` 和 `index.html` 仍按路径覆盖部分旧文章的浏览器标题、描述或首页列表标题。修改这些文章时要检查对应条件。文章页的主标题取自 `article_title` 或 `title`，由 `_layouts/post.html` 生成。
 
 ## 前端结构
 
