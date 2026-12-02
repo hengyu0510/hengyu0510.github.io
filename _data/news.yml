@@ -1,22 +1,17 @@
 - date: 2026-09-09
   text: "Our preprint on Mockenhaupt’s three-term Hardy–Littlewood majorant conjecture is out."
-  url: /posts/2026-09-09-Mockenhaupt-Majorant/
 
 - date: 2026-08-18
   text: "We introduced ASI-Bench, a benchmark for autonomous scientific research."
-  url: /posts/2026-08-18-ASI-Bench/
 
 - date: 2026-08-09
   text: "Our preprint on Halpern iteration for monotone variational inequalities is out."
-  url: /posts/2026-08-09-Halpern-Iteration-MVI/
 
 - date: 2026-05-01
   text: "I wrote a note on the Adam and Muon optimizers."
-  url: /posts/2026-05-01-From-Adam-to-Muon/
 
 - date: 2026-04-13
   text: "I wrote up how PackingStar uses reinforcement learning to search for kissing numbers."
-  url: /posts/2026-04-13-Packingstar-Framework/
 
 - date: 2026-04-13
   text: "I started this homepage to share my study notes and daily life."

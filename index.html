@@ -58,14 +58,9 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
                   <ul class="news-scroller" aria-labelledby="news" tabindex="0">
                     {% assign news_items = site.data.news | sort: 'date' | reverse %}
                     {% for item in news_items limit: 8 %}
-                    {% assign news_url = item.url | strip %}
                     <li>
                       <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y/%m/%d' }}</time>
-                      {% if news_url != empty %}
-                      <a href="{{ news_url | relative_url | escape }}">{{ item.text | escape }}</a>
-                      {% else %}
                       <span>{{ item.text | escape }}</span>
-                      {% endif %}
                     </li>
                     {% endfor %}
                   </ul>
