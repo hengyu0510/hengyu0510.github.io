@@ -35,6 +35,18 @@ description: "Stanford CS312 第一节课和第二节课的notes"
 ![alt text](20261203-dl1-picture\image7.png)
 Remark: 预训练当中的困惑度和loss的关系：$$Perplexity = exp(loss)
 **2.Default Architecture**
+![alt text](20261203-dl1-picture\image8.png)
+好大的图（将就一下看吧）。这是一份llama风格的架构图，每一层重叠了8次：
+![alt text](20261203-dl1-picture\image9.png)
+处理的序列长度上限是1024.
 **3.Default Optimization**
+优化器: SGD / AdamW
+Batchsize: 64
+Learning Rate Schedule; WSD
+Weight Decay
+Gradient Clipping
+一般来说weight decay和梯度裁剪是为了保证训练稳定性。weight decay在预训练中的role可以参考kaiyue wen的Hyperball.
 **4.Default Data**
+DCLM
+![alt text](20261203-dl1-picture\image10.png)
 # Lecture2: Basics
