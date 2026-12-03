@@ -3,29 +3,38 @@ layout: post
 title: "深度学习炼金术（一）"
 date: 2026-12-03
 column: notes
-description: "深度学习训练笔记的第一篇提纲，围绕训练现象、基线配置、对照实验和结果判断展开。"
+description: "Stanford CS312 第一节课和第二节课的notes"
 ---
 
-如果把学习率减半后，验证损失低了一点，这个改动值得留下吗？要回答这个问题，得先知道同一套配置换个随机种子，结果本来会差多少。
+斯坦福2026年秋天新开设了一门课——cs312”深度学习炼金术“，有一天刷B站无意看到了，感觉很有意思。准备将这门课学习完，把学习的notes做一个系列的连更。那我们直接开始吧。
+# Lecture1:Introduction
+深度学习的pipeline一般分为明确任务，构造数据，训练模型，评估模型，部署模型五个部分。CS312主要专注于模型训练。
+![alt text](20261203-dl1-picture\image-1.png)
+这里的训练也主要是指LLM的训练。
+而LLM的训练又包括：Pre-training, Fine-tuning, RL , Alignment, Contrastive Learning, RLHF。本课程主要专注于Pre-training。
+![alt text](20261203-dl1-picture\image-2.png)
 
-## 从训练曲线里发现了什么
-
-哪条曲线最先偏离预期？找到变化开始的训练步数，再对照当时的训练损失和验证指标。
-
-<!-- 在这里放曲线图，标出值得追查的区间。 -->
-
-## 基线怎么复现
-
-记下数据划分、模型版本、训练配置和计算预算。同一配置重复运行时，验证指标落在哪个范围？
-
-<!-- 在这里补配置文件、启动命令和各次运行的随机种子。 -->
-
-## 怎样设计一次对照
-
-选一项最想验证的改动。先写下预期会看到的变化，再决定用哪组实验检验这个猜想。
-
-<!-- 在这里并列记录基线组和实验组的设置、指标与耗时。 -->
-
-## 结果能支持什么判断
-
-把两组之间的差距和基线自身的波动放在一起看。这项改动值得保留吗？如果还分不清原因，下一次训练能排除哪一种解释？
+## Pre-training
+**预训练**的目标是模仿(Imitate)一个给定的数据分布(一般来自互联网)，近年的研究指出最小化预训练的loss可以让模型更好的适应下游任务。
+![alt text](20261203-dl1-picture\image-3.png)
+左侧：GPT-3的上下文学习
+中间：A\的对齐可以增强基座模型的能力
+右侧：预训练效果好的基座模型RL的效率更高
+**为什么研究预训练？**
+![alt text](20261203-dl1-picture\image-4.png)
+1.
+2.
+3.
+**预训练示意图**
+![alt text](20261203-dl1-picture\image-5.png)
+如图可知，Data/Architecture/Objective/Optimization是Pre-training的Hyperparamater.对应的，一次预训练的超参的配置，大概长成这个样子。（作业1里面的截图，具体解释将在下一节）
+![alt text](20261203-dl1-picture\image-6.png)
+下面按照课件整理一下pre-train的几个组件：目标函数，架构，优化器和数据。
+**1.Default Objective**
+其实就是一个自回归模型的负对数似然取期望。
+![alt text](20261203-dl1-picture\image7.png)
+Remark: 预训练当中的困惑度和loss的关系：$$Perplexity = exp(loss)
+**2.Default Architecture**
+**3.Default Optimization**
+**4.Default Data**
+# Lecture2: Basics
