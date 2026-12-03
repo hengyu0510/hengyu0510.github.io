@@ -9,5 +9,7 @@ kramdown:
 
 exclude:
   - README.md
+  - AGENTS.md
+  - AGNETS.md
   - LICENSE
   - ruihong04.github.io-main/
