@@ -1,11 +1,10 @@
 ---
-layout: post
-title: "我的第一篇文章"
 article_title: "My First Post"
-date: 2026-04-13
 column: daily
 description: "这是我的个人主页的第一篇文章。"
 ---
+
+# 我的第一篇文章
 
 你好，欢迎来到我的个人主页。我是王衡宇，同济大学2023级数学与应用数学的本科生。
 
@@ -23,4 +22,4 @@ So let's start today.
 
 ---
 
-如果你想了解更多关于我的信息，可以访问[关于页面]({{ '/about.html' | relative_url }})。也欢迎通过邮件与我联系。
+如果你想了解更多关于我的信息，可以访问[关于页面](../../about.html)。也欢迎通过邮件与我联系。

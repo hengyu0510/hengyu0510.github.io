@@ -7,6 +7,6 @@
 
 首页 News 在 `_data/news.yml` 维护，按日期倒序显示最近八条。每条填写 `date` 和 `text`，首页以纯文字展示。
 
-文章模板会用 `title` 生成主标题，Markdown 正文从段落或二级标题开始。如果首页列表使用简称，可用 `article_title` 指定文章页的完整标题。
+写博客时，直接在 [writing/_posts/](writing/_posts/) 编辑原始 Markdown。文件名用 `YYYY-MM-DD-slug.md`，用 `# 标题` 开头，图片和其他文章都可以用本地相对路径。发布时 Jekyll 会把原稿转换成网站文章。首次本地预览运行 `bundle install`，之后运行 `bundle exec jekyll serve`。
 
 网页搭建、博客与 News 的写法，以及本地验证和发布流程，见[网站维护规范](AGNETS.md)。

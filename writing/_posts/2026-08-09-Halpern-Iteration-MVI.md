@@ -1,8 +1,5 @@
 ---
-layout: post
-title: "Halpern Iteration Achieves Higher-Order Oracle Complexity for Monotone Variational Inequalities"
 article_title: 'Halpern Iteration Achieves $\tilde{\mathcal{O}}(\varepsilon^{-1/p})$ *p*th-Order Oracle Complexity for Monotone Variational Inequalities'
-date: 2026-08-09
 column: researches
 description: "A publication on accelerated Halpern iterations for smooth monotone variational inequalities."
 authors: "Lesi Chen*, Xinliang Zhang*, Hengyu Wang*, Chengchang Liu*, Yongchao Chen, and Jingzhao Zhang"
@@ -10,6 +7,8 @@ publication_url: "https://arxiv.org/abs/2608.08463"
 venue: "arXiv preprint · math.OC / cs.AI"
 theme: "Optimization"
 ---
+
+# Halpern Iteration Achieves Higher-Order Oracle Complexity for Monotone Variational Inequalities
 
 **Authors:** Lesi Chen\*, Xinliang Zhang\*, **Hengyu Wang**\*, Chengchang Liu\*, Yongchao Chen, and Jingzhao Zhang
 

@@ -1,0 +1,10 @@
+# Presentation details retained for previously published articles.
+2026-05-01-From-Adam-to-Muon:
+  fold_code: 用 NumPy 复算这五步
+  image_sizes:
+    adam-muon-directions.png: [540, 435]
+
+2026-12-03-deep-learning-alchemy-1:
+  heading_ids:
+    "Lecture 1: Introduction": lecture1introduction
+    "Lecture 2: Basics": lecture2-basics

@@ -5,7 +5,7 @@
 | 要做的事 | 从哪里改 |
 | --- | --- |
 | 修改简介或首页栏目 | [index.html](index.html) |
-| 新增博客、学习笔记、论文或日记 | [_posts/](_posts/) |
+| 写博客、学习笔记、论文或日记的原稿 | [writing/_posts/](writing/_posts/) |
 | 发布一条 News | [_data/news.yml](_data/news.yml) |
 | 修改独立页面 | [about.html](about.html)、[404.html](404.html) |
 | 调整共用布局与样式 | [_layouts/default.html](_layouts/default.html)、[_layouts/post.html](_layouts/post.html)、[css/style.css](css/style.css) |
@@ -15,60 +15,63 @@
 
 ## 网页搭建
 
-- 首页在 `layout: default` 上启用 `homepage_template: true`。独立页面沿用 `layout: default`，可参考关于页填写 `title`、`description` 和固定地址 `permalink`。所有博客使用 `layout: post`，由它继承默认布局，并生成面包屑和返回首页栏目的链接。
+- 首页在 `layout: default` 上启用 `homepage_template: true`。独立页面沿用 `layout: default`，可参考关于页填写 `title`、`description` 和固定地址 `permalink`。构建时默认给博客应用 `post` 布局，由它继承默认布局，并生成面包屑和返回首页栏目的链接。
 - 首页和文章页共用窄版学术主页样式。正文白底居中，最大宽度为 `800px`。默认布局加载 `lxgw-wenkai-screen-webfont@1.7.0`，正文优先使用霞鹜文楷（LXGW WenKai Screen），再回退到 Lato 和系统字体。颜色、间距、链接和标题优先复用 `css/style.css` 中已有的规则。单篇文章的局部排版可给对应元素加类。
 - 首页保留 `#intro`、`#news`、`#researches`、`#notes` 和 `#daily` 栏目锚点。调整布局时兼顾 `720px`、`480px` 两个断点，检查键盘焦点、图片替代文字和窄屏换行。新增动画时处理 `prefers-reduced-motion: reduce`。
-- 站内页面和静态资源用 `relative_url` 生成路径，例如 `{{ '/about.html' | relative_url }}`。路径使用正斜杠 `/`，文件名大小写与 Git 中一致。当前构建直接使用 Jekyll，常规内容与页面改动可沿用这套流程，无需引入 Node 包管理器或额外打包步骤。
+- HTML/Liquid 模板用 `relative_url` 生成站内路径，例如 `{{ '/about.html' | relative_url }}`。博客原稿使用普通 Markdown 相对路径。文件名大小写与 Git 中一致。
 
 ## 博客
 
-### 新建文章
+### 原稿与发布
 
-在 `_posts/` 新建 UTF-8 Markdown 文件，命名为 `YYYY-MM-DD-slug.md`。新文章的文件名日期与 `date` 一致。本站文章地址使用 `/posts/:year-:month-:day-:title/`，修改已发布的文件名或日期时要检查已有链接。
+作者在 `writing/_posts/` 维护原始 Markdown。收到作者的写作或改稿任务时，按其指定范围编辑这份原稿。只做网站适配或排版时，修改 `_plugins/manuscripts.rb`、文章布局或样式。转换只读原稿，在构建时把它排成 `_site/posts/` 下的网页，发布结果不写回原稿。已有文章的显示尺寸、旧锚点等兼容设置集中在 `_data/manuscript_format.yml`。
 
-以 `_posts/2026-12-03-training-curves.md` 为例，可以从下面的骨架开始。
+新建 UTF-8 文件，命名为 `YYYY-MM-DD-slug.md`。日期取自文件名，第一行一级标题作为文章标题。普通笔记自动归入 Notes。例如 `writing/_posts/2026-12-05-training-curves.md` 的全部内容可以只有下面几行。
 
 ```markdown
----
-layout: post
-title: "训练曲线笔记"
-date: 2026-12-03
-column: notes
-description: "记录如何阅读训练损失曲线。"
----
+# 训练曲线笔记
 
-<!-- 用一段话说明这篇笔记要回答的问题。 -->
+这次训练的损失从哪一步开始变化？
 
 ## 观察记录
 
 <!-- 在这里补充曲线和观察。 -->
 ```
 
+需要指定栏目或摘要时，在标题上方添加可选的 YAML 元信息。已有文章的文件名决定公开地址 `/posts/:year-:month-:day-:title/`，改文件名时要检查引用。
+
+```yaml
+---
+column: daily
+description: "记录今天的学习和生活。"
+---
+```
+
 | `column` | 首页栏目 | 内容与入口 |
 | --- | --- | --- |
-| `notes` | Notes | 博客、课程笔记和技术文章，标题链接到站内正文 |
+| `notes`（默认） | Notes | 博客、课程笔记和技术文章，标题链接到站内正文 |
 | `researches` | Research (Selected Publications) | 论文和研究记录，标题优先链接到论文地址 |
 | `daily` | Daily | 日记和生活记录，标题链接到站内正文 |
 
-首页按 `column` 自动列出对应文章，通常无需编辑 `index.html`。`title` 用于列表和浏览器标题。文章页需要完整标题、公式或不同措辞时，另填 `article_title`。`description` 写一句供页面元信息使用的摘要。修改旧文的标题、路径或摘要时，同时检查 `index.html` 和 `_layouts/default.html` 中已有的 `page.path` 或 `post.path` 特例。
+正文第一行的 `# 标题` 用于列表和浏览器标题，模板在文章页只排一次主标题。文章页需要不同的完整标题时可填 `article_title`。`description` 是页面摘要。旧文章仍有少数标题在 `index.html` 和 `_layouts/default.html` 中按路径覆盖。
 
-### 正文排版
+### 正文、图片与链接
 
-- 模板会生成文章唯一的一级标题。正文从引言或 `##` 开始，用 `###`、`####` 表达下一级。段落、标题、列表、配图和公式块前后留空行，避免 Markdown 把课件和讲解合并成一段。
-- 只要求搭骨架时，用小节标题和简短的问题或 HTML 注释留出续写位置。只要求调整格式时，保留作者的措辞、数据、公式含义、图注和顺序。调整完成后用渲染结果对照原稿。
-- 文章配图放在 `assets/images/`，同一篇有多张图时可以用文章 slug 建子目录。`_posts/` 用于文章源文件，放在其中的图片不能作为可靠的公开地址。按图片内容写替代文字，宽高取自原图，首屏之后的图片可用 `loading="lazy"`。
-- 单张课件可以复用 `.lecture-figure` 居中并按比例缩放。有图注时可用 `<figure class="lecture-figure">` 搭配 `<figcaption>`，把说明紧跟在图下。文章之间可用 `post_url` 引用另一篇文章的文件名，省略 `.md`。
+- 用 `##`、`###` 等标题组织正文，用空行分开段落、列表、图片和公式。只搭骨架时可以保留续写问题或 HTML 注释。调整已有文章的呈现时，对照原稿核对文字、数据、图注和顺序。
+- 图片地址相对于原稿文件。可以把图片放在原稿旁边的子目录，例如 `![训练曲线](training-curves/loss.png)`，也可以引用仓库里的 `assets/images/`。转换时会发布用到的本地配图并换算网站地址。文件名大小写与 Git 中一致，路径使用正斜杠。
+- 原稿中的单独配图在网页上居中并按比例缩放。需要图注时，在图片下面留一个空行，再写一段斜体说明。引用其他文章可直接链接到它的 `.md` 文件，构建时会换成对应的博客地址。外链、代码示例和页内锚点可以使用普通 Markdown 写法。
 
-下面两种引用都指向仓库里现有的文件。
+下面的配图和文章链接都可以直接在编辑器中预览。
 
 ```markdown
-![从确定任务到部署模型的五个步骤]({{ '/assets/images/deep-learning-alchemy-1/image-1.png' | relative_url }}){: width="778" height="333" }
-{: .lecture-figure }
+![从确定任务到部署模型的五个步骤](../../assets/images/deep-learning-alchemy-1/image-1.png)
 
-[深度学习炼金术（一）]({% post_url 2026-12-03-deep-learning-alchemy-1 %})
+*从确定任务到部署模型的五个步骤。*
+
+[深度学习炼金术（一）](./2026-12-03-deep-learning-alchemy-1.md)
 ```
 
-数学由 kramdown 和 MathJax 排版。行内公式用 `$L$`，独立公式的两个 `$$` 各占一行，公式块前后留空行。代码示例则使用带语言名的围栏。实际排版可参照[《深度学习炼金术（一）》源文](_posts/2026-12-03-deep-learning-alchemy-1.md)。
+数学由 kramdown 和 MathJax 排版。行内公式用 `$L$`，独立公式的两个 `$$` 各占一行，公式块前后留空行。代码示例使用带语言名的围栏。可参照[《深度学习炼金术（一）》原稿](writing/_posts/2026-12-03-deep-learning-alchemy-1.md)。
 
 ```markdown
 $$
@@ -91,7 +94,7 @@ $$
 
 ## 论文与研究记录
 
-在文章头部使用 `column: researches`，再按实际资料补充下列字段。首页文字部分只展示标题、作者和发表信息。论文链接放在标题上，摘要放在文章的 `description` 中。可参照[一篇已有的论文记录](_posts/2026-08-09-Halpern-Iteration-MVI.md)。
+在原稿的 YAML 中使用 `column: researches`，再按实际资料补充下列字段。首页文字部分只展示标题、作者和发表信息。论文链接放在标题上，摘要放在文章的 `description` 中。可参照[一篇已有的论文记录](writing/_posts/2026-08-09-Halpern-Iteration-MVI.md)。
 
 | 可选字段 | 首页如何使用 |
 | --- | --- |
@@ -109,14 +112,14 @@ $$
 
 ## 构建与发布
 
-在仓库根目录运行 `jekyll serve`，通过本地预览检查页面。只需生成静态站点时运行 `jekyll build`，产物位于 `_site/`。已有 Bundler 环境时也可用 `bundle exec jekyll serve`。本仓库未提供 `Gemfile` 或 Node 锁文件。`_site/`、`.jekyll-cache/` 和 `.sass-cache/` 属于本地生成文件，提交时仅选择这次修改的源文件。
+在仓库根目录首次运行 `bundle install` 安装 Gemfile 中的依赖。之后用 `bundle exec jekyll serve` 预览并监听原稿改动，或用 `bundle exec jekyll build` 完整构建。两者都会运行原稿转换。发布博客时提交原稿、配图及需要的元信息即可。`_site/`、`.jekyll-cache/` 和 `.sass-cache/` 属于本地生成文件。
 
 | 改动 | 如何验证 |
 | --- | --- |
-| 博客或论文 | 检查 front matter，从首页对应栏目打开标题，核对文章主标题、图像、公式和返回栏目链接。论文另核对外链及作者 |
+| 博客或论文 | 先在 Markdown 编辑器预览原稿，再从网站首页打开文章，核对标题、图像、公式和文内链接。论文另核对外链及作者 |
 | News | 检查 YAML 缩进、日期顺序和条数，在首页确认文字完整、每条均为纯文本 |
-| HTML、Liquid 或站点配置 | 运行 `jekyll build`，检查生成页面中的链接和资源路径 |
+| HTML、Liquid、转换规则或站点配置 | 运行 `bundle exec jekyll build`，检查生成页面中的链接和资源路径 |
 | 样式、交互或相册 | 在桌面和手机宽度预览，检查控制台、横向溢出、图片比例和按钮操作 |
 | 仓库文档 | 检查 Markdown、相对链接和可复制的示例。本指南和代理入口列在 `_config.yml` 的 `exclude` 中 |
 
-推送到 `main` 或手动触发 `.github/workflows/static.yml` 会启动 GitHub Actions。工作流先用 `actions/jekyll-build-pages@v1` 构建，再上传 `_site/` 并部署到 GitHub Pages。发布站点改动后，等 `build` 和 `deploy` 成功，再通过线上首页验证相应入口。本机缺少 Jekyll 时，说明实际完成的静态检查与 CI 构建状态。
+推送到 `main` 或手动触发 `.github/workflows/static.yml` 会启动 GitHub Actions。工作流使用同一条 Bundler/Jekyll 构建命令转换原稿，再上传 `_site/` 并部署到 GitHub Pages。发布站点改动后，等 `build` 和 `deploy` 成功，再通过线上首页验证相应入口。本机缺少 Jekyll 时，说明实际完成的静态检查与 CI 构建状态。

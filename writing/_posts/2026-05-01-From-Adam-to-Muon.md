@@ -1,10 +1,8 @@
 ---
-layout: post
-title: "From Adam to Muon"
-date: 2026-05-01
-column: notes
 description: "用一个二阶矩阵手算 Adam 和 Muon 的第一步，从坐标上的梯度统计推到谱范数约束，再看五步 Newton–Schulz 迭代实际算出了什么。"
 ---
+
+# From Adam to Muon
 
 一个线性层 $y=Wx$ 刚开始训练，第一次反向传播给出的梯度是
 
@@ -68,8 +66,7 @@ $$
 
 让单位输入 $x$ 绕一圈，画出 $Dx$ 的轨迹，就能看到这两种步长的区别。Adam 第一步把圆剪切成椭圆，理想的 Muon 方向把圆旋转了一个角度。图上的两个实心点来自同一个输入 $x=(1,0)^\top$。它们的第二个分量恰好就是我们一直在追的 $D_{21}$。
 
-![单位圆经过两种更新方向后的轨迹。Adam 得到倾斜的椭圆，Muon 的精确极因子得到单位圆。同一输入对应的两个点分别落在横轴上和横轴下方。]({{ '/assets/images/adam-muon-directions.png' | relative_url }}){: width="540" height="435" loading="lazy" }
-{: .centered }
+![单位圆经过两种更新方向后的轨迹。Adam 得到倾斜的椭圆，Muon 的精确极因子得到单位圆。同一输入对应的两个点分别落在横轴上和横轴下方。](../../assets/images/adam-muon-directions.png)
 
 ## 五步 Newton–Schulz 实际算出什么
 
@@ -83,8 +80,7 @@ $$
 
 用 $M=G_1$ 做一次双精度复算，五轮之后的两个奇异值约为 $1.061$ 和 $0.741$。把 $X_5$ 也画进图里，会多出一条略扁的椭圆。再看开头那个权重，$X_5$ 的左下角约为 $-0.398$，直接沿它更新，$W_{21}$ 会增加约 $0.398\eta$。
 
-<details markdown="1">
-<summary>用 NumPy 复算这五步</summary>
+### 用 NumPy 复算这五步
 
 ~~~python
 import numpy as np
@@ -99,8 +95,6 @@ for _ in range(5):
 print(np.linalg.svd(x, compute_uv=False).round(3))
 print(x[1, 0].round(3))
 ~~~
-
-</details>
 
 ## 为什么同一个模型会同时用 Muon 和 AdamW
 

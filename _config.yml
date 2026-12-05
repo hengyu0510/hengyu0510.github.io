@@ -3,6 +3,16 @@ description: "Personal homepage and notes by Hengyu Wang, an undergraduate stude
 url: "https://hengyu0510.github.io"
 baseurl: ""
 permalink: /posts/:year-:month-:day-:title/
+collections_dir: writing
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      column: notes
+      render_with_liquid: false
 
 kramdown:
   math_engine: mathjax
@@ -12,4 +22,7 @@ exclude:
   - AGENTS.md
   - AGNETS.md
   - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
   - ruihong04.github.io-main/

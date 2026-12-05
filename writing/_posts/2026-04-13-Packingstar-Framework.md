@@ -1,11 +1,9 @@
 ---
-layout: post
-title: "Packingstar Framework"
 article_title: "PackingStar：面向接吻数问题的博弈论强化学习框架"
-date: 2026-04-13
-column: notes
 description: "复旦大学Packingstar相关架构的笔记"
 ---
+
+# Packingstar Framework
 
 >论文:[Finding Kissing Numbers with Game-theoretic Reinforcement Learning](https://arxiv.org/html/2511.13391v1)
 
@@ -15,7 +13,7 @@ description: "复旦大学Packingstar相关架构的笔记"
 
 ## 核心框架解析
 
-![framework of Packingstar]({{ '/assets/images/Framework.png' | relative_url }})
+![framework of Packingstar](../../assets/images/Framework.png)
 
 PackingStar 的整体流程分为三个步骤（Step 1 → Step 2 → Step 3），对应：几何特征提取 → 矩阵初始化 → 双人博弈求解，下面逐一展开。
 

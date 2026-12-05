@@ -1,7 +1,4 @@
 ---
-layout: post
-title: "Mockenhaupt's Three-Term Hardy-Littlewood Majorant Conjecture"
-date: 2026-09-09
 column: researches
 description: "Settles Mockenhaupt's three-term Hardy-Littlewood majorant conjecture for all k ≥ 0; the proof was produced by the Apex Math auto-research system."
 authors: "Guancheng Pan, Chengsong You, Hengyu Wang, Junwei Zhou, Yongchao Chen"
@@ -9,6 +6,8 @@ publication_url: "https://arxiv.org/abs/2609.09740"
 venue: "arXiv preprint · math.CA"
 theme: "AI4Math"
 ---
+
+# Mockenhaupt's Three-Term Hardy-Littlewood Majorant Conjecture
 
 **Authors:** Guancheng Pan, Chengsong You, **Hengyu Wang**, Junwei Zhou, Yongchao Chen
 
