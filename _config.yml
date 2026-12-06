@@ -20,7 +20,6 @@ kramdown:
 exclude:
   - README.md
   - AGENTS.md
-  - AGNETS.md
   - LICENSE
   - Gemfile
   - Gemfile.lock
