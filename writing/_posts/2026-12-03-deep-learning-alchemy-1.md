@@ -32,9 +32,9 @@ description: "Stanford CS312 第一节课和第二节课的notes"
 
 ![alt text](../../assets/images/deep-learning-alchemy-1/image-4.png)
 
-1. <!-- -->
-2. <!-- -->
-3. <!-- -->
+1. <!-- -->验证集损失（Validation loss）能够很好地预测下游任务的效用，且（预测过程中的）噪声相对较小。
+2. <!-- -->因为Scaling laws，预训练可以在小规模上进行研究
+3. <!-- -->预训练更容易进行推理分析，因为所有的训练都是从零开始的。
 
 #### 预训练示意图
 
