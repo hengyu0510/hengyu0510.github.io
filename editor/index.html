@@ -1,0 +1,111 @@
+---
+layout: null
+permalink: /editor/
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: blob:; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>写作台 · Hengyu Wang</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
+  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/editor/editor.css' | relative_url }}">
+  <script defer src="lib/markdown-it.min.js"></script>
+  <script defer src="lib/js-yaml.min.js"></script>
+  <script defer src="lib/katex.min.js"></script>
+  <script defer src="lib/texmath.js"></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body data-site-root="{{ '/' | relative_url }}">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <nav aria-label="当前位置"><a href="{{ '/' | relative_url }}">Hengyu Wang</a><span aria-hidden="true">/</span><h1>写作台</h1></nav>
+      <button type="button" id="account">连接 GitHub</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside aria-label="稿件导航">
+      <button type="button" id="new-article" class="new-button"><span aria-hidden="true">＋</span> 新建文章</button>
+      <details id="library" open>
+        <summary>文章列表</summary>
+        <ul id="articles"></ul>
+      </details>
+    </aside>
+    <section class="desk" aria-labelledby="document-title">
+      <header class="document-header">
+        <div><h2 id="document-title">打开原稿</h2><p id="filename" class="filename"></p></div>
+        <button type="button" id="publish" class="primary" disabled>发布文章</button>
+      </header>
+      <div class="controls">
+        <div id="modes" class="modes" role="group" aria-label="编辑视图">
+          <button type="button" data-mode="edit" aria-pressed="true">编辑</button>
+          <button type="button" data-mode="preview" aria-pressed="false">预览</button>
+          <button type="button" data-mode="split" aria-pressed="false">对照</button>
+        </div>
+        <div class="tools" role="group" aria-label="原稿工具">
+          <button type="button" id="insert-image" disabled>插入图片</button>
+          <input id="image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" hidden>
+          <button type="button" id="download" disabled>下载原稿</button>
+        </div>
+      </div>
+      <div id="panes" class="panes" data-mode="edit">
+        <textarea id="source" aria-label="Markdown 原稿" placeholder="正在打开写作台…" spellcheck="false" disabled></textarea>
+        <article class="preview post-page" tabindex="0" aria-label="文章预览" hidden>
+          <header class="post-header"><h1 id="preview-title"></h1><time id="preview-date" class="post-date"></time></header>
+          <div id="preview-body" class="post-content"></div>
+        </article>
+      </div>
+      <footer class="statusbar"><span id="save-state" role="status"></span><button type="button" id="discard" hidden>放弃本机草稿</button><span id="count"></span></footer>
+      <div id="notice" role="status" hidden></div>
+    </section>
+  </main>
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <form id="new-form">
+      <h2 id="new-title">新建文章</h2>
+      <label>文章标题<input id="new-heading" required maxlength="180" autofocus></label>
+      <div class="form-row">
+        <label>文章日期<input id="new-date" type="date" required></label>
+        <label>栏目<select id="new-column"><option value="notes">Notes · 笔记</option><option value="daily">Daily · 日记</option><option value="researches">Research · 研究</option></select></label>
+      </div>
+      <label>网址短名<input id="new-slug" required maxlength="100" aria-describedby="path-hint"></label>
+      <p id="path-hint" class="hint"></p>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" data-close>取消</button><button class="primary">创建草稿</button></div>
+    </form>
+  </dialog>
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <form id="auth-form">
+      <h2 id="auth-title">连接 GitHub</h2>
+      <p>用细粒度令牌授权发布。创建时选择 <strong>hengyu0510.github.io</strong> 仓库，授予 <strong>Contents · Read and write</strong>。</p>
+      <p><a href="https://github.com/settings/personal-access-tokens/new?name=Hengyu%20blog%20editor&amp;target_name=hengyu0510&amp;contents=write" target="_blank" rel="noopener noreferrer">在 GitHub 创建令牌</a></p>
+      <label>访问令牌<input id="token" type="password" autocomplete="off" required spellcheck="false" aria-describedby="token-hint"></label>
+      <p id="token-hint" class="hint">令牌仅在当前页面使用，刷新或关闭后即清除。</p>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" data-close>取消</button><button class="primary">连接</button></div>
+    </form>
+  </dialog>
+  <dialog id="publish-dialog" aria-labelledby="publish-title">
+    <form id="publish-form">
+      <h2 id="publish-title">发布到主页</h2>
+      <p id="publish-summary"></p><p class="filename" id="publish-path"></p>
+      <p class="hint">提交到 main 后，GitHub Pages 会自动构建网站。</p>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" data-close>继续编辑</button><button class="primary" id="confirm-publish">确认发布</button></div>
+    </form>
+  </dialog>
+  <dialog id="merge-dialog" aria-labelledby="merge-title">
+    <form id="merge-form">
+      <h2 id="merge-title">远端原稿有变动</h2>
+      <p id="merge-help"></p>
+      <label>GitHub 当前版本<textarea id="remote-text" readonly></textarea></label>
+      <label>要保留的合并稿<textarea id="merged-text" required></textarea></label>
+      <div class="actions"><button type="button" data-close>取消</button><button class="primary">保存为本机草稿</button></div>
+    </form>
+  </dialog>
+  <noscript>请启用 JavaScript 来编辑和发布文章。</noscript>
+</body>
+</html>

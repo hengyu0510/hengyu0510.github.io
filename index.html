@@ -128,7 +128,10 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
             <tbody>
               <tr>
                 <td>
-                  <h2 id="notes" class="section-heading">Notes</h2>
+                  <div class="notes-heading">
+                    <h2 id="notes" class="section-heading">Notes</h2>
+                    <a href="{{ '/editor/' | relative_url }}" lang="zh-CN">写作台</a>
+                  </div>
                   {% assign note_posts = site.posts | where: 'column', 'notes' %}
                   {% for post in note_posts %}
                   {% assign note_title = post.title %}

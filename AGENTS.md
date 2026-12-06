@@ -28,6 +28,8 @@
 
 作者在 `writing/_posts/` 维护原始 Markdown。收到作者的写作或改稿任务时，按其指定范围编辑这份原稿。只做网站适配或排版时，修改 `_plugins/manuscripts.rb`、文章布局或样式。转换只读原稿，在构建时把它排成 `_site/posts/` 下的网页，发布结果不写回原稿。已有文章的显示尺寸、旧锚点等兼容设置集中在 `_data/manuscript_format.yml`。
 
+网站的 [写作台](editor/index.html) 编辑同一份 Markdown。构建时 `_plugins/editor_catalog.rb` 为编辑器生成已发布原稿的只读目录。草稿与待发布配图保存在浏览器的 IndexedDB，GitHub 令牌仅保存在当前页面内存中。发布逻辑在 `editor/repository.mjs`，原稿及新增配图一起提交到 `main`。修改写作台后，核对草稿恢复、相对路径和公式预览，以及远端已改稿时的合并流程。
+
 新建 UTF-8 文件，命名为 `YYYY-MM-DD-slug.md`。日期取自文件名，第一行一级标题作为文章标题。普通笔记自动归入 Notes。例如 `writing/_posts/2026-12-05-training-curves.md` 的全部内容可以只有下面几行。
 
 ```markdown

@@ -96,6 +96,8 @@ strong {
 }
 
 .section-heading { margin: 0; }
+.notes-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.notes-heading > a { font-size: .94rem; }
 #intro, .section-heading { scroll-margin-top: 16px; }
 
 papertitle {
