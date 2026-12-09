@@ -1,8 +1,21 @@
 # frozen_string_literal: true
 
 require "addressable/uri"
+require "kramdown-parser-gfm"
 require "nokogiri"
 require "pathname"
+
+class Kramdown::Parser::ManuscriptGFM < Kramdown::Parser::GFM
+  # GFM otherwise consumes TeX's \{ and \} before MathJax receives the formula.
+  TEX_CHAR = /(?:\\[^\n]|[^\\$\n])/
+  TEX_WITH_BRACES = /(?<![\\$])\$(?![\s$])(?=#{TEX_CHAR}*?\\[{}])(#{TEX_CHAR}+)(?<!\s)\$(?!\$)/
+  define_parser(:manuscript_tex_braces, TEX_WITH_BRACES, '\$', :parse_inline_math)
+
+  def initialize(source, options)
+    super
+    @span_parsers << :manuscript_tex_braces
+  end
+end
 
 module Manuscripts
   module_function

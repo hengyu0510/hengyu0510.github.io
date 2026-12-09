@@ -245,6 +245,7 @@ img { max-width: 100%; }
   .publication-copy-cell { display: block; width: 100%; padding: 12px 0 !important; }
 }
 @media (max-width: 480px) {
+  .post-content table:has(th mjx-container) { display: block; overflow-x: auto; }
   body, td, th, tr, p, a, button { font-size: 15px; }
   .academic-title, .post-header h1 { font-size: 29px; }
   .section-heading, .post-content h2 { font-size: 22px; }

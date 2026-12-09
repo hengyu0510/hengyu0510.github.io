@@ -29,6 +29,8 @@ Dir.mktmpdir("manuscripts-test-") do |source|
 
     [Next](./2020-01-02-second.md?mode=read#result)
 
+    A set $S=\{1,\$2\}$ and its source `$S=\{1,\$2\}$`.
+
     ~~~md
     {{ site.title }} [example](./missing.md)
     ~~~
@@ -58,6 +60,9 @@ Dir.mktmpdir("manuscripts-test-") do |source|
   raise "Relative image" unless img["src"] == "/preview/writing/_posts/figures/small%20plot.png"
   raise "Image asset" unless File.binread(File.join(out, "writing/_posts/figures/small plot.png")) == File.binread(image)
   raise "Literal code" unless page.at_css("pre code").text.include?("{{ site.title }} [example](./missing.md)")
+  set_example = page.css(".post-content p").find { |p| p.text.start_with?("A set ") }
+  raise "TeX braces lost" unless set_example.text.include?('\(S=\{1,\$2\}\)')
+  raise "Literal inline code changed" unless set_example.at_css("code").text == '$S=\{1,\$2\}$'
   raise "Manuscript published as a file" unless Dir.glob(File.join(out, "writing", "**", "*.md")).empty?
   catalog = -> { JSON.parse(File.read(File.join(out, "editor", "catalog.json"))) }
   entry = catalog.call.find { |item| item["name"] == File.basename(first) }

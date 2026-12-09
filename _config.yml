@@ -15,6 +15,7 @@ defaults:
       render_with_liquid: false
 
 kramdown:
+  input: ManuscriptGFM
   math_engine: mathjax
 
 exclude:
