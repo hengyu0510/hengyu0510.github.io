@@ -125,9 +125,6 @@ strong {
   border-radius: 3px;
   background: var(--divider-accent);
 }
-.notes-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.notes-heading > a { font-family: var(--font-accent); font-size: 13px; padding: 2px 11px; border: 1px solid var(--hairline-muted); border-radius: 999px; color: var(--muted); }
-.notes-heading > a:hover { color: var(--link-strong); border-color: var(--link); }
 #intro, .section-heading { scroll-margin-top: 16px; }
 
 papertitle {
