@@ -26,7 +26,12 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
                     and <a href="https://web.stanford.edu/~yyye/" target="_blank" rel="noreferrer">Yinyu Ye</a>.
                   </p>
                   <p>
-                    I am currently a research intern at the College of AI, Tsinghua University
+                    I am currently responsible for model training at
+                    <a href="https://scinetics.ai/" target="_blank" rel="noreferrer">Scinetics</a>,
+                    advised by
+                    <a href="https://zaixizhang.github.io/" target="_blank" rel="noreferrer">Zaixi Zhang</a>
+                    at HKUST.
+                    Previously, I was a research intern at the College of AI, Tsinghua University
                     and Apex Intelligence, advised by
                     <a href="https://collegeai.tsinghua.edu.cn/en/People/Full_time_PI/YongchaoChen.htm" target="_blank" rel="noreferrer">Yongchao Chen</a>.
                     My research interests are self-evolving agents, AI4Math, and optimization.
@@ -83,15 +88,8 @@ description: "Personal academic homepage of Hengyu Wang, an undergraduate studen
           <table class="reference-table publication-table" role="presentation">
             <tbody>
               {% assign research_posts = site.posts | where: 'column', 'researches' %}
-              {% assign last_theme = '' %}
               {% for post in research_posts %}
               {% assign research_authors = post.authors | default: 'Hengyu Wang' %}
-              {% if post.theme and post.theme != last_theme %}
-              <tr class="research-theme-row">
-                <td colspan="2"><h3 class="research-theme">{{ post.theme }}</h3></td>
-              </tr>
-              {% assign last_theme = post.theme %}
-              {% endif %}
               <tr class="publication-row">
                 {% if post.thumbnail %}
                 <td class="publication-thumb-cell">
