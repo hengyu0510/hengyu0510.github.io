@@ -108,7 +108,7 @@ $$
 
 ## Daily 相册与旧版交互
 
-首页 Daily 轮播由 `js/gallery.js` 读取 `index.html` 中的 `data-gallery-images`。照片放在 `assets/hero-slides/`，列表里逐项用 `relative_url` 生成地址。增减照片后用前后按钮走一遍轮播，检查首尾切换和手机上的显示。
+首页 Daily 相册在 `index.html` 的 `.daily-gallery` 中并排展示三张照片，图片放在 `assets/hero-slides/`。增减照片时修改该容器中的 `<img>`，地址用 `relative_url` 生成，检查桌面和手机上的并排显示。
 
 当前首页使用轻量轮播。`js/app.js`、Three.js、`js/hero/` 和全局点击烟花属于旧版交互。涉及旧 hero 时优先改 `js/hero/config.js` 中的图片列表、相机、粒子和断点（`820px`），再看 `ParticleHero.js` 与 `shaders.js`。`atlasBuilder.js` 根据 `atlas.imageUrls` 生成图集，`GlobalClickFireworks.js` 使用 `.global-fireworks-canvas`。移动或删除共用图片前，先在首页、文章、样式表和旧 hero 配置中搜索文件名，检查所有引用。
 
