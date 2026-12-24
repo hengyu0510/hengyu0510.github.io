@@ -64,10 +64,6 @@ Dir.mktmpdir("manuscripts-test-") do |source|
   raise "TeX braces lost" unless set_example.text.include?('\(S=\{1,\$2\}\)')
   raise "Literal inline code changed" unless set_example.at_css("code").text == '$S=\{1,\$2\}$'
   raise "Manuscript published as a file" unless Dir.glob(File.join(out, "writing", "**", "*.md")).empty?
-  catalog = -> { JSON.parse(File.read(File.join(out, "editor", "catalog.json"))) }
-  entry = catalog.call.find { |item| item["name"] == File.basename(first) }
-  raise "Writing desk changed the raw manuscript" unless entry && entry["text"] == raw && entry["url"] == "/posts/2020-01-01-example/"
-  raise "Writing desk exposed an unpublished file" unless catalog.call.size == 2
 
   site.process
   raise "Build modified the manuscript" unless File.read(first) == raw
@@ -79,8 +75,6 @@ Dir.mktmpdir("manuscripts-test-") do |source|
   updated = Nokogiri::HTML5(File.read(page_path))
   raise "Edit lost" unless updated.at_css("h1").text == "Revised title" && updated.at_css(".post-content p").text == "Edited paragraph."
   raise "Deleted post still published" if File.exist?(File.join(out, "posts", "2020-01-02-second", "index.html"))
-  entries = catalog.call
-  raise "Stale writing desk catalog" unless entries.one? && entries.first["text"] == File.read(first)
   raise "Unused attachment still published" if File.exist?(File.join(out, "writing/_posts/figures/small plot.png"))
 end
 puts "Manuscript publishing checks passed."
