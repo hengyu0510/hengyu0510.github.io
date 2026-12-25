@@ -17,9 +17,11 @@
 
 ## 网页搭建
 
-- 首页在 `layout: default` 上启用 `homepage_template: true`。独立页面沿用 `layout: default`，可参考关于页填写 `title`、`description` 和固定地址 `permalink`。构建时默认给博客应用 `post` 布局，由它继承默认布局，并生成面包屑和返回首页栏目的链接。
-- 首页和文章页共用窄版学术主页样式。正文白底居中，最大宽度为 `800px`。默认布局加载 `lxgw-wenkai-screen-webfont@1.7.0`，正文优先使用霞鹜文楷（LXGW WenKai Screen），再回退到 Lato 和系统字体。颜色、间距、链接和标题优先复用 `css/style.css` 中已有的规则。单篇文章的局部排版可给对应元素加类。
-- 首页保留 `#intro`、`#news`、`#researches`、`#notes` 和 `#daily` 栏目锚点。调整布局时兼顾 `720px`、`480px` 两个断点，检查键盘焦点、图片替代文字和窄屏换行。新增动画时处理 `prefers-reduced-motion: reduce`。
+- 首页 [index.html](index.html) 是独立的日系风格页面（`layout: null`），样式写在文件内，不经过默认布局。独立页面沿用 `layout: default`，可参考关于页填写 `title`、`description` 和固定地址 `permalink`。构建时默认给博客应用 `post` 布局，由它继承默认布局，并生成面包屑和返回首页栏目的链接。
+- Notes 和 Daily 文章页与首页风格一致，样式在 [css/jp-post.css](css/jp-post.css)。论文记录页和独立页面仍使用 `css/style.css` 的白底学术样式，默认布局加载 `lxgw-wenkai-screen-webfont@1.7.0`。
+- 首页栏目依次为自我介绍、近况、研究、笔记、日记，保留 `#intro`、`#news`、`#researches`、`#notes` 和 `#daily` 锚点。调整布局时检查 `720px` 断点、键盘焦点、图片替代文字和窄屏换行。新增动画时处理 `prefers-reduced-motion: reduce`。
+- 首页的部分固定文字带 `data-edit-id`。编辑和导出按钮只在非 `production` 构建中出现，页面上的修改只保存在浏览器里，不写回源文件。
+- 中间的歌名滚动条在 `index.html` 的 `songs` 列表中维护。列表会输出两遍以实现无缝循环。
 - HTML/Liquid 模板用 `relative_url` 生成站内路径，例如 `{{ '/about.html' | relative_url }}`。博客原稿使用普通 Markdown 相对路径。文件名大小写与 Git 中一致。
 
 ## 博客
@@ -90,27 +92,25 @@ $$
   text: "I wrote a note on the Adam and Muon optimizers."
 ```
 
-- 首页按日期倒序显示最近 **8** 条，显示日期为 `YYYY/MM/DD`。较早的条目可留在数据文件中。列表为空时首页自动隐藏 News 栏。
+- 首页按日期倒序显示最近 **4** 条，显示日期为 `YYYY.MM.DD`。较早的条目可留在数据文件中。列表为空时首页自动隐藏近况栏。
 - News 的文字和整行都保持**不可点击**。模板用 `<time>` 展示日期，用 `<span>{{ item.text | escape }}</span>` 展示正文。只填 `date` 和 `text`，不在其中嵌入 Markdown 链接、HTML 或文章 URL。
 - 发布一条动态只需修改数据文件，可以单独发布。新建博客也只需添加文章。即使两者说的是同一件事，News 仍为纯文字，读者从 Notes、Daily 或 Selected Publications 的标题进入文章或论文。
 
 ## 论文与研究记录
 
-在原稿的 YAML 中使用 `column: researches`，再按实际资料补充下列字段。首页文字部分只展示标题、作者和发表信息。论文链接放在标题上，摘要放在文章的 `description` 中。可参照[一篇已有的论文记录](writing/_posts/2026-08-09-Halpern-Iteration-MVI.md)。
+在原稿的 YAML 中使用 `column: researches`，再按实际资料补充下列字段。首页展示标题、作者和发表信息，不显示日期。链接只使用作者提供的地址，不自行添加。摘要放在文章的 `description` 中。可参照[一篇已有的论文记录](writing/_posts/2026-08-09-Halpern-Iteration-MVI.md)。
 
-| 可选字段 | 首页如何使用 |
+| 可选字段 | 用途 |
 | --- | --- |
-| `authors` | 字符串，可列核心作者，用 `*` 标记共同第一作者。模板会加粗 `Hengyu Wang`，省略该字段时也使用这个名字 |
+| `authors` | 作者字符串，用 `*` 标记共同第一作者。首页会加粗 `Hengyu Wang`，省略时也使用这个名字 |
 | `venue` | 会议、期刊或 arXiv 信息，省略时显示 `Research note` |
-| `publication_url` | 论文标题在新标签打开该地址，省略时进入站内文章 |
-| `theme` | 首页按发布日期倒序遍历，主题变化时插入紫色小标题，相邻的同主题论文共用标题 |
-| `thumbnail`、`thumbnail_hover` | 有真实缩略图时填写站内路径，按 `160px` 展示。悬停 MP4 依赖缩略图，两者均可省略，纯文字条目占满整行 |
+| `publication_url` | 首页论文标题链接到该地址，省略时标题为纯文字、不带链接 |
 
 ## Daily 相册与旧版交互
 
-首页 Daily 相册在 `index.html` 的 `.daily-gallery` 中并排展示三张照片，图片放在 `assets/hero-slides/`。增减照片时修改该容器中的 `<img>`，地址用 `relative_url` 生成，检查桌面和手机上的并排显示。
+首页最下方的相册在 `index.html` 的 `.gallery` 中并排展示三张照片，图片放在 `assets/hero-slides/`。增减照片时修改该容器中的 `<img>`，地址用 `relative_url` 生成，检查桌面和手机上的并排显示。
 
-当前首页使用轻量轮播。`js/app.js`、Three.js、`js/hero/` 和全局点击烟花属于旧版交互。涉及旧 hero 时优先改 `js/hero/config.js` 中的图片列表、相机、粒子和断点（`820px`），再看 `ParticleHero.js` 与 `shaders.js`。`atlasBuilder.js` 根据 `atlas.imageUrls` 生成图集，`GlobalClickFireworks.js` 使用 `.global-fireworks-canvas`。移动或删除共用图片前，先在首页、文章、样式表和旧 hero 配置中搜索文件名，检查所有引用。
+`js/app.js`、`js/music.js`、Three.js、`js/hero/` 和全局点击烟花属于旧版交互，当前首页不加载。涉及旧 hero 时优先改 `js/hero/config.js` 中的图片列表、相机、粒子和断点（`820px`），再看 `ParticleHero.js` 与 `shaders.js`。`atlasBuilder.js` 根据 `atlas.imageUrls` 生成图集，`GlobalClickFireworks.js` 使用 `.global-fireworks-canvas`。移动或删除共用图片前，先在首页、文章、样式表和旧 hero 配置中搜索文件名，检查所有引用。
 
 ## 构建与发布
 
