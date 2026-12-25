@@ -83,6 +83,10 @@ html{overflow-x:clip}
 .mascot-track{position:relative;height:0;z-index:5;pointer-events:none}
 .mascot{--m-h:110px;position:absolute;left:0;bottom:0;transform:translate3d(0,calc(var(--m-pad, 0) * var(--m-h) / 220),0);display:block;width:calc(var(--m-h) * 240 / 220);height:var(--m-h);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent}
 .mascot img{display:block;width:100%;height:100%}
+.mascot-fx{position:absolute;left:0;bottom:0;pointer-events:none}
+.mascot-dust{width:14px;height:6px;background:#a89c86}
+.mascot-speed{width:36px;height:5px;background:#a89c86;box-shadow:-14px 12px 0 #a89c86,4px 24px 0 #a89c86}
+.mascot-note{color:var(--red);font:28px/1 sans-serif}
 .mascot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:720px){
   .mascot{--m-h:84px}
@@ -349,80 +353,100 @@ body.editing [data-edit-id]:not([data-note-for]){outline:2px dashed #ed9857;outl
     return;
   }
 
-  var WALK_IN = 2.4;
-  var WALK_OUT = 2.4;
-  var GAP = 0.5;
-  var phase = 'wait';
-  var phaseStart = null;
-  var actX = 0;
+  // One 4 second skit, then the mascot leaves. Everything is a function of the time t.
+  var END = 4;
+  var strip = document.querySelector('.marquee');
+  btn.style.pointerEvents = 'none';
+  btn.tabIndex = -1;
+  btn.setAttribute('aria-hidden', 'true');
+  btn.removeAttribute('title');
+  btn.style.visibility = 'hidden';
+  new Image().src = base + 'walking.svg';
+  new Image().src = base + 'greeting.svg';
 
-  function place(x) {
-    var s = phase === 'act' ? states[index] : walk;
-    var y = 'calc(' + s.pad + ' * var(--m-h) / 220)';
-    btn.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y + ',0)';
+  function extra(cls, text) {
+    var el = document.createElement('span');
+    el.className = 'mascot-fx ' + cls;
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = text || '';
+    el.style.display = 'none';
+    track.appendChild(el);
+    return el;
+  }
+  var dustL = extra('mascot-dust'), dustR = extra('mascot-dust');
+  var speed = extra('mascot-speed'), note = extra('mascot-note', '\u266a');
+
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function span(t, a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function easeOut(u) { return 1 - (1 - u) * (1 - u); }
+  function easeInOut(u) { return u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); }
+  function arc(u, h) { return -h * 4 * u * (1 - u); }
+  function at(el, on, x, y, opacity) {
+    el.style.display = on ? '' : 'none';
+    if (!on) return;
+    el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    el.style.opacity = opacity;
   }
 
-  btn.addEventListener('click', function () {
-    index = (index + 1) % states.length;
-    var rect = track.getBoundingClientRect();
-    var w = btn.offsetWidth || 120;
-    var mid = (rect.width - w) / 2;
-    actX = phase === 'act' ? actX : mid;
-    phase = 'act';
-    phaseStart = performance.now();
-    btn.style.visibility = 'visible';
-    setSprite(states[index]);
-    place(actX);
-  });
+  function pose(t) {
+    var width = track.clientWidth, h = btn.offsetHeight, w = btn.offsetWidth;
+    var mid = (width - w) / 2, land = mid * 0.12, out = -w * 0.7;
+    var x = -w, y = 0, sx = 1, sy = 1, turn = 0, art = walk, u;
 
-  function frame(now) {
-    if (phaseStart === null) phaseStart = now;
-    var t = (now - phaseStart) / 1000;
-    var width = track.clientWidth || document.documentElement.clientWidth;
-    var w = btn.offsetWidth || 120;
-    var mid = (width - w) / 2;
-
-    if (phase === 'wait') {
-      btn.style.visibility = 'hidden';
-      setSprite(walk);
-      place(-w - 8);
-      if (t >= 0.4) { phase = 'walkIn'; phaseStart = now; }
-    } else if (phase === 'walkIn') {
-      var uIn = Math.min(1, t / WALK_IN);
-      btn.style.visibility = 'visible';
-      setSprite(walk);
-      place(-w + (mid + w) * uIn);
-      if (uIn >= 1) {
-        actX = mid;
-        phase = 'act';
-        phaseStart = now;
-        setSprite(states[index]);
-        place(actX);
-      }
-    } else if (phase === 'act') {
-      setSprite(states[index]);
-      place(mid);
-      if (t >= states[index].hold) {
-        actX = mid;
-        phase = 'walkOut';
-        phaseStart = now;
-      }
-    } else if (phase === 'walkOut') {
-      var uOut = Math.min(1, t / WALK_OUT);
-      setSprite(walk);
-      place(actX + (width + 12 - actX) * uOut);
-      if (uOut >= 1) {
-        btn.style.visibility = 'hidden';
-        phase = 'gap';
-        phaseStart = now;
-      }
-    } else if (phase === 'gap') {
-      if (t >= GAP) {
-        index = (index + 1) % states.length;
-        phase = 'walkIn';
-        phaseStart = now;
-      }
+    if (t < 0.7) {                     // peek in, look around, hop onto the strip
+      x = lerp(-w, out, easeOut(span(t, 0, 0.22)));
+      turn = 14 + (t > 0.25 && t < 0.5 ? 8 * Math.sin((t - 0.25) * Math.PI * 8) : 0);
+      if (t >= 0.5) { u = span(t, 0.5, 0.7); x = lerp(out, land, u); y = arc(u, 42); turn = 14 * (1 - u); }
+    } else if (t < 1.6) {              // three uneven hops
+      var hops = [[0.7, 0.98, 24], [0.98, 1.18, 13], [1.18, 1.6, 48]];
+      var i = t < 0.98 ? 0 : t < 1.18 ? 1 : 2;
+      u = span(t, hops[i][0], hops[i][1]);
+      x = lerp(land, mid, span(t, 0.7, 1.6)); y = arc(u, hops[i][2]);
+      var ground = Math.max(0, 1 - Math.min(u, 1 - u) / 0.14);
+      sx = 1 + 0.2 * ground - 0.06 * (1 - ground); sy = 1 - 0.2 * ground + 0.08 * (1 - ground);
+      turn = i % 2 ? -8 : 8;
+    } else if (t < 1.85) {             // crouch
+      u = easeOut(span(t, 1.6, 1.8)); x = mid; sx = 1 + 0.3 * u; sy = 1 - 0.35 * u;
+    } else if (t < 2.45) {             // jump and flip
+      u = span(t, 1.85, 2.45); x = mid; y = arc(u, 130); turn = 360 * easeInOut(u); sx = 0.94; sy = 1.06;
+    } else if (t < 2.7) {              // land
+      u = span(t, 2.45, 2.7); x = mid; sx = 1 + 0.35 * (1 - u); sy = 1 - 0.32 * (1 - u); art = states[0];
+    } else if (t < 3.3) {              // wave at the visitor
+      u = span(t, 2.7, 3.3); x = mid; y = arc((u * 2) % 1, 9); turn = 9 * Math.sin(u * Math.PI * 6); art = states[0];
+    } else if (t < 3.55) {             // lean back
+      u = easeOut(span(t, 3.3, 3.5)); x = mid - 28 * u; turn = -18 * u; sx = 1 + 0.12 * u; sy = 1 - 0.14 * u;
+    } else {                           // dash off
+      u = span(t, 3.55, END); x = lerp(mid - 28, width + 10, u * u); turn = 16; sx = 1.18; sy = 0.88;
     }
+
+    setSprite(art);
+    // feet stay on the strip; squash around the feet, rotate around the body
+    var floor = art.pad * h / 220, centre = 35 * h / 220;
+    btn.style.transform = 'translate3d(' + x + 'px,' + (y + floor) + 'px,0)';
+    img.style.transformOrigin = '50% ' + (100 - art.pad / 2.2) + '%';
+    img.style.transform = 'scale(' + sx + ',' + sy + ') translateY(' + (-centre) + 'px) rotate(' + turn + 'deg) translateY(' + centre + 'px)';
+
+    var d = span(t, 2.45, 2.75), cx = x + w / 2;
+    at(dustL, d > 0 && d < 1, cx - w * 0.3 - 30 * d, -6, 1 - d);
+    at(dustR, d > 0 && d < 1, cx + w * 0.3 - 14 + 30 * d, -6, 1 - d);
+    at(speed, t > 3.6, x - 40, -h * 0.3, 1);
+    var n = span(t, 2.8, 3.3);
+    at(note, n > 0 && n < 1, cx + w * 0.22, -h * 0.55 - 24 * n, 1 - n * n);
+    var dip = t > 2.45 && t < 2.7 ? 7 * Math.sin(Math.PI * span(t, 2.45, 2.7)) : 0;
+    if (strip) strip.style.transform = dip ? 'translateY(' + dip + 'px)' : '';
+  }
+
+  var start = null;
+  function frame(now) {
+    if (start === null) start = now + 600;
+    var t = (now - start) / 1000;
+    if (t >= END) {
+      btn.style.display = 'none';
+      [dustL, dustR, speed, note].forEach(function (el) { el.remove(); });
+      if (strip) strip.style.transform = '';
+      return;
+    }
+    if (t >= 0) { btn.style.visibility = 'visible'; pose(t); }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

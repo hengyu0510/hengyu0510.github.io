@@ -1,6 +1,6 @@
 # Claude mascot assets
 
-Selected animated SVG states placed on top of the homepage song strip (`index.html`), walking in from the left, pausing in the middle to play a state, walking off to the right, and cycling on click:
+Selected animated SVG states placed on top of the homepage song strip (`index.html`), in `index.html`. With motion enabled it plays one 4 second skit using `walking.svg` and `greeting.svg`, then leaves. With reduced motion it stays still and cycles through these states on click:
 
 - `walking.svg`
 - `greeting.svg`
