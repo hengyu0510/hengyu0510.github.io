@@ -1,0 +1,22 @@
+/* Notes and Daily posts: same look as the homepage */
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Serif+SC:wght@700;900&display=swap');
+
+body.jp-post { --paper: #f2ece0; --ink: #171512; --red: #e8402a; --blue: #2447c9; --yellow: #f4b81f;
+  --link: var(--blue); --muted: #5f584e; --hairline: #171512; --hairline-muted: var(--red);
+  background: var(--paper); color: var(--ink); }
+.jp-post .site-bg { display: none; }
+.jp-post .reference-page { background: transparent; border-radius: 0; padding-top: 0; }
+.jp-post .post-page { padding-top: 0; }
+.jp-post .post-breadcrumb { padding: 18px 0; border-bottom: 2px solid var(--ink); font-size: 14px; letter-spacing: .12em; }
+.jp-post .post-breadcrumb a, .jp-post .post-nav a { color: var(--ink); }
+.jp-post a:hover { color: var(--red); }
+.jp-post .post-header { border-bottom: 2px solid var(--ink); padding: 40px 0 24px; }
+.jp-post .post-header h1 { font-family: 'Noto Serif SC', serif; font-weight: 900; }
+.jp-post .post-date { color: var(--blue); font-weight: 700; }
+.jp-post .post-content h1, .jp-post .post-content h2, .jp-post .post-content h3 { font-family: 'Noto Serif SC', serif; }
+.jp-post .post-content h2 { border-left: 8px solid var(--red); padding-left: 12px; }
+.jp-post .post-content code { background: #e8dfcc; }
+.jp-post .post-content pre, .jp-post .post-content th { background: #e8dfcc; }
+.jp-post .post-content pre code { background: transparent; }
+.jp-post .post-nav { border-top: 2px solid var(--ink); font-family: 'Dela Gothic One', sans-serif; }
+@media (max-width: 720px) { .jp-post .reference-page { padding-inline: 6px; } }

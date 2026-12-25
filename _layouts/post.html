@@ -7,10 +7,10 @@ layout: default
     {% assign section_name = 'Selected Publications' %}
     {% assign section_id = 'researches' %}
   {% when 'daily' %}
-    {% assign section_name = 'Daily' %}
+    {% assign section_name = '日記' %}
     {% assign section_id = 'daily' %}
   {% else %}
-    {% assign section_name = 'Notes' %}
+    {% assign section_name = 'ノート' %}
     {% assign section_id = 'notes' %}
 {% endcase %}
 {% capture section_url %}{{ '/' | relative_url }}#{{ section_id }}{% endcapture %}

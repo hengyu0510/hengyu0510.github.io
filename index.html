@@ -1,172 +1,245 @@
 ---
-layout: default
-homepage_template: true
+layout: null
 title: Hengyu Wang
-description: "Personal academic homepage of Hengyu Wang, an undergraduate student at Tongji University."
 ---
+<!doctype html>
+<html lang="en" data-edit-key="vaundy-intro" data-export-name="Hengyu Wang">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hengyu Wang</title>
+<meta name="description" content="Personal academic homepage of Hengyu Wang, an undergraduate student at Tongji University.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{--paper:#f2ece0;--ink:#171512;--red:#e8402a;--blue:#2447c9;--yellow:#f4b81f;
+  --display:'Dela Gothic One',sans-serif;--mincho:'Shippori Mincho',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.8 'Zen Kaku Gothic New',sans-serif;overflow-x:hidden}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--red)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap;padding:18px 0;border-bottom:2px solid var(--ink);font-size:13px;letter-spacing:.12em}
+.hero{display:grid;grid-template-columns:auto 1fr 1fr;gap:32px;align-items:center;padding:56px 0}
+.tate{writing-mode:vertical-rl;font:800 22px/1.8 var(--mincho);letter-spacing:.35em;border-left:1px solid var(--ink);padding-left:10px}
+h1{font:clamp(56px,9vw,112px)/.95 var(--display);text-transform:uppercase}
+h1 span{display:block;color:var(--red)}
+.photo{justify-self:end;width:100%;max-width:300px;background:#fffdf7;border:2px solid var(--ink);padding:12px;box-shadow:12px 12px 0 var(--red);transform:rotate(2deg)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 68%}
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:12px 0;font:18px var(--display)}
+.marquee div{display:flex;width:max-content;animation:run 120s linear infinite}
+.marquee span{padding-right:40px}
+@keyframes run{to{transform:translateX(-50%)}}
+section{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:56px 0;border-bottom:2px solid var(--ink)}
+.no{font:56px/1 var(--display);color:var(--red)}
+h2{font:800 30px/1.4 var(--mincho);margin-top:8px}
+.track{font-size:13px;letter-spacing:.1em;border-top:1px solid var(--ink);margin-top:12px;padding-top:8px}
+p+p{margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;list-style:none}
+.tags li{border:2px solid var(--ink);border-radius:99px;padding:2px 16px;font-weight:700;background:var(--yellow)}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--ink)}
+.list li:first-child{padding-top:0}
+.list time{color:var(--blue);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{border:2px solid var(--ink);padding:6px 14px;font:14px var(--display);text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.links a:hover{background:var(--red);color:var(--paper)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
+.gallery img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#fffdf7;border:2px solid var(--ink);padding:6px}
+footer{padding:32px 0 48px;font-size:13px}
+@media(max-width:720px){
+  .hero{grid-template-columns:auto 1fr;gap:16px}
+  h1{font-size:11vw}
+  .photo{grid-column:1/-1;justify-self:center;max-width:260px;margin-top:16px}
+  section{grid-template-columns:1fr;padding:40px 0}
+  .list li{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span><a href="#about">自己紹介</a>　<a href="#news">近況</a>　<a href="#researches">研究</a>　<a href="#notes">ノート</a>　<a href="#daily">日記</a></span>
+  </nav>
+  <header class="hero" id="intro">
+    <p class="tate" lang="ja" data-edit-id="hero-greeting">はじめまして、王衡宇です。</p>
+    <div>
+      <h1>Hengyu<span>Wang</span></h1>
+      <div class="links" id="contact">
+      <a href="mailto:why0510@tongji.edu.cn">Email</a>
+      <a href="https://github.com/hengyu0510">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=5u6Oq7YAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://www.linkedin.com/in/hengyu-wang-b00581406/">LinkedIn</a>
+      <a href="https://www.xiaohongshu.com/user/profile/62aa8c18000000001b0255d7">RedNote</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Portrait of Hengyu Wang">
+    </figure>
+  </header>
+</div>
+<div class="marquee" aria-hidden="true">
+  <div lang="ja">
+    {% assign songs = "踊り子,怪獣の花唄,東京フラッシュ,不可幸力,花占い,napori,恋風邪にのせて,しわあわせ,裸の勇者,CHAINSAW BLOOD,タイムパラドックス,ホムンクルス,トドメの一撃,そんなbitterな話,再会,Bye by me,life hack,僕は今日も,世界の秘密,融解sink" | split: "," %}
+    {% for i in (1..2) %}{% for song in songs %}<span>{{ song }}</span><span>●</span>{% endfor %}{% endfor %}
+  </div>
+</div>
+<main class="wrap">
+  <section id="about">
+    <div><p class="no">01</p><h2 lang="ja">自己紹介</h2><p class="track" lang="ja">♪ 踊り子</p></div>
+    <div>
+      <p data-edit-id="about-education">I am an undergraduate student (enrolled in 2023) at the School of Mathematical Sciences, <a href="https://en.tongji.edu.cn/" target="_blank" rel="noreferrer">Tongji University</a>, and an incoming PhD student at the <a href="https://iic.sjtu.edu.cn/" target="_blank" rel="noreferrer">Institute for Intelligent Computing</a>, <a href="https://en.sjtu.edu.cn/" target="_blank" rel="noreferrer">Shanghai Jiao Tong University</a>, advised by <a href="https://www.acem.sjtu.edu.cn/faculty/gedongdong.html" target="_blank" rel="noreferrer">Dongdong Ge</a> and <a href="https://web.stanford.edu/~yyye/" target="_blank" rel="noreferrer">Yinyu Ye</a>.</p>
+      <p data-edit-id="about-work">I am currently responsible for model training at <a href="https://scinetics.ai/" target="_blank" rel="noreferrer">Scinetics</a>, advised by <a href="https://zaixizhang.github.io/" target="_blank" rel="noreferrer">Zaixi Zhang</a> at HKUST. Previously, I was a research intern at the College of AI, Tsinghua University and Apex Intelligence, advised by <a href="https://collegeai.tsinghua.edu.cn/en/People/Full_time_PI/YongchaoChen.htm" target="_blank" rel="noreferrer">Yongchao Chen</a>.</p>
+      <ul class="tags"><li data-edit-id="tag-1">Self-evolving agents</li><li data-edit-id="tag-2">AI4Math</li><li data-edit-id="tag-3">Optimization</li></ul>
+    </div>
+  </section>
+  {% if site.data.news.size > 0 %}
+  <section id="news">
+    <div><p class="no">02</p><h2 lang="ja">近況</h2><p class="track" lang="ja">♪ 東京フラッシュ</p></div>
+    <ul class="list">
+      {% assign items = site.data.news | sort: 'date' | reverse %}
+      {% for item in items limit: 4 %}
+      <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y.%m.%d' }}</time><span>{{ item.text | escape }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  <section id="researches">
+    <div><p class="no">03</p><h2 lang="ja">研究</h2><p class="track" lang="ja">♪ 怪獣の花唄</p></div>
+    <ul class="list">
+      {% assign papers = site.posts | where: 'column', 'researches' %}
+      {% for post in papers %}
+      <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m' }}</time>
+        <a href="{{ post.publication_url | default: post.url | relative_url | escape }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section id="notes">
+    <div><p class="no">04</p><h2 lang="ja">ノート</h2><p class="track" lang="ja">♪ 不可幸力</p></div>
+    <ul class="list">
+      {% assign entries = site.posts | where: 'column', 'notes' %}
+      {% for post in entries %}
+      {% assign entry_title = post.title %}
+      {% if post.path contains 'From-Adam-to-Muon' %}{% assign entry_title = 'From Adam to Muon' %}{% elsif post.path contains 'Packingstar-Framework' %}{% assign entry_title = 'PackingStar Framework' %}{% elsif post.path contains '2026-04-13-first-post' %}{% assign entry_title = 'My First Post' %}{% endif %}
+      <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        <a href="{{ post.url | relative_url }}">{{ entry_title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section id="daily">
+    <div><p class="no">05</p><h2 lang="ja">日記</h2><p class="track" lang="ja">♪ napori</p></div>
+    <ul class="list">
+      {% assign entries = site.posts | where: 'column', 'daily' %}
+      {% for post in entries %}
+      {% assign entry_title = post.title %}
+      {% if post.path contains 'From-Adam-to-Muon' %}{% assign entry_title = 'From Adam to Muon' %}{% elsif post.path contains 'Packingstar-Framework' %}{% assign entry_title = 'PackingStar Framework' %}{% elsif post.path contains '2026-04-13-first-post' %}{% assign entry_title = 'My First Post' %}{% endif %}
+      <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        <a href="{{ post.url | relative_url }}">{{ entry_title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <div class="gallery">
+    <img src="{{ '/assets/hero-slides/1.jpg' | relative_url }}" alt="Campus and daily life photo 1" loading="lazy">
+    <img src="{{ '/assets/hero-slides/2.jpg' | relative_url }}" alt="Campus and daily life photo 2" loading="lazy">
+    <img src="{{ '/assets/hero-slides/3.jpg' | relative_url }}" alt="Campus and daily life photo 3" loading="lazy">
+  </div>
+  <footer data-edit-id="footer-note">Hengyu Wang</footer>
+</main>
+{% if jekyll.environment != "production" %}{% raw %}
+<!-- html-runtime:start -->
+<style id="html-runtime-style">/* Shared editing chrome; independent of homepage/slide layouts. */
+.html-tools{position:fixed;left:0;top:0;z-index:10000;padding:14px;display:flex;gap:8px;opacity:0;transition:opacity .15s;background:#20212a;border-radius:0 0 12px 0;color:#fff}
+.edit-hotzone{position:fixed;left:0;top:0;width:100px;height:64px;z-index:9999}
+.edit-hotzone:hover+.html-tools,.html-tools:hover,.html-tools:focus-within,body.editing .html-tools{opacity:1}
+.html-tools button{position:static;transform:none;opacity:1;pointer-events:auto;font:600 14px/1.4 'PingFang SC','Microsoft YaHei',sans-serif;color:#fff;background:#343744;border:1px solid #777;padding:8px 12px;border-radius:5px;cursor:pointer}
+.html-tools button:focus-visible{outline:3px solid #ffcc68;outline-offset:3px}
+body.editing [data-edit-id]:not([data-note-for]){outline:2px dashed #ed9857;outline-offset:4px;cursor:text}
+.html-status{position:fixed;bottom:50px;left:24px;z-index:10001;background:#20212a;color:#fff;padding:12px 18px;max-width:min(580px,90vw);font:15px/1.6 'PingFang SC',sans-serif}
+.html-status:empty{display:none}
+[data-note-for]{display:none!important}
+@media(hover:none){.html-tools{opacity:1}}
+@media print{.edit-hotzone,.html-tools,.html-status{display:none!important}}
+@media(prefers-reduced-motion:reduce){.html-tools{transition:none}}
+</style>
+<script id="html-runtime">
+/* Shared runtime. Source of truth: assets/html-runtime.js; inline with bundle-html-runtime.mjs. */
+(() => {
+  'use strict';
+  if (window.HtmlTools) return;
+  const root = document.documentElement;
+  const hotzone = document.createElement('div');
+  hotzone.className = 'edit-hotzone';
+  hotzone.setAttribute('aria-hidden', 'true');
+  const toolbar = document.createElement('div');
+  toolbar.className = 'html-tools';
+  toolbar.innerHTML = '<button class="edit-toggle" aria-pressed="false">编辑</button><button id="exportHtml">导出 HTML</button>';
+  const status = document.createElement('div');
+  status.className = 'html-status'; status.setAttribute('role', 'status');
+  for (const el of [hotzone, toolbar, status]) el.dataset.runtimeGenerated = '';
+  document.body.append(hotzone, toolbar, status);
+  let active = false, warningTimer;
+  const key = (root.dataset.editKey || 'html-edits') + ':' + location.pathname + (root.dataset.editVersion ? ':' + root.dataset.editVersion : '');
+  let saved = {};
+  try { const data = JSON.parse(localStorage.getItem(key) || '{}'); if (data && typeof data === 'object' && !Array.isArray(data)) saved = data; } catch {}
+  const nodes = () => [...document.querySelectorAll('[data-edit-id]')];
+  function notify(text) { status.textContent = text; clearTimeout(warningTimer); warningTimer = setTimeout(() => status.textContent = '', 6000); }
+  function refresh({restore = false} = {}) {
+    const ids = new Set();
+    for (const n of nodes()) {
+      const id = n.dataset.editId;
+      if (!id || ids.has(id)) { notify('编辑 ID 缺失或重复，请先修复页面中的 data-edit-id'); continue; }
+      ids.add(id);
+      if (restore && Object.hasOwn(saved, id) && typeof saved[id] === 'string') n.innerHTML = saved[id];
+      n.contentEditable = String(active && !n.hasAttribute('data-note-for'));
+      n.spellcheck = false;
+    }
+  }
+  function save() {
+    // Retain IDs of temporarily filtered-out items; never map by DOM position.
+    for (const n of nodes()) saved[n.dataset.editId] = n.innerHTML;
+    try { localStorage.setItem(key, JSON.stringify(saved)); }
+    catch { notify('本地保存不可用或空间不足，请导出 HTML 保存修改。'); }
+    document.dispatchEvent(new CustomEvent('html:change'));
+  }
+  function setActive(value) {
+    active = Boolean(value); document.body.classList.toggle('editing', active);
+    toolbar.querySelector('.edit-toggle').textContent = active ? '结束编辑' : '编辑';
+    toolbar.querySelector('.edit-toggle').setAttribute('aria-pressed', String(active));
+    refresh();
+    if (!active) { if (document.activeElement?.closest('[data-edit-id]')) document.activeElement.blur(); save(); }
+  }
+  function exportHTML() {
+    save();
+    const clone = root.cloneNode(true);
+    clone.dataset.editVersion = 'export-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    clone.querySelector('body').classList.remove('editing');
+    clone.querySelectorAll('[data-runtime-generated]').forEach(n => n.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(n => n.setAttribute('contenteditable', 'false'));
+    document.dispatchEvent(new CustomEvent('html:before-export', {detail: {clone}}));
+    const url = URL.createObjectURL(new Blob(['<!doctype html>\n' + clone.outerHTML], {type:'text/html;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url;
+    a.download = (root.dataset.exportName || document.title || 'page').replace(/[\\/:*?"<>|]/g, '-') + '.html';
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  const isTyping = target => Boolean(target?.closest?.('input,textarea,select,[contenteditable="true"]'));
+  toolbar.querySelector('.edit-toggle').onclick = () => setActive(!active);
+  toolbar.querySelector('#exportHtml').onclick = exportHTML;
+  hotzone.onclick = () => setActive(!active);
+  document.addEventListener('input', e => { if (e.target.closest?.('[data-edit-id]')) save(); });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
+    if (e.key === 'Escape' && active) { e.preventDefault(); setActive(false); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+    if (e.key.toLowerCase() === 'e') { e.preventDefault(); setActive(!active); }
+  });
+  window.HtmlTools = {save, refresh, setActive, exportHTML, notify, isTyping, toolbar, get active() {return active;}, key};
+  refresh({restore:true});
+})();
 
-  <table class="reference-table" role="presentation">
-    <tbody>
-      <tr>
-        <td>
-          <table class="reference-table" role="presentation">
-            <tbody>
-              <tr>
-                <td class="intro-copy-cell">
-                  <h1 id="intro" class="academic-title centered">Hengyu Wang</h1>
-                  <p>
-                    I am Hengyu Wang, an undergraduate student (enrolled in 2023) at the
-                    School of Mathematical Sciences,
-                    <a href="https://en.tongji.edu.cn/" target="_blank" rel="noreferrer">Tongji University</a>,
-                    and an incoming PhD student at the
-                    <a href="https://iic.sjtu.edu.cn/" target="_blank" rel="noreferrer">Institute for Intelligent Computing</a>,
-                    <a href="https://en.sjtu.edu.cn/" target="_blank" rel="noreferrer">Shanghai Jiao Tong University</a>,
-                    advised by
-                    <a href="https://www.acem.sjtu.edu.cn/faculty/gedongdong.html" target="_blank" rel="noreferrer">Dongdong Ge</a>
-                    and <a href="https://web.stanford.edu/~yyye/" target="_blank" rel="noreferrer">Yinyu Ye</a>.
-                  </p>
-                  <p>
-                    I am currently responsible for model training at
-                    <a href="https://scinetics.ai/" target="_blank" rel="noreferrer">Scinetics</a>,
-                    advised by
-                    <a href="https://zaixizhang.github.io/" target="_blank" rel="noreferrer">Zaixi Zhang</a>
-                    at HKUST.
-                    Previously, I was a research intern at the College of AI, Tsinghua University
-                    and Apex Intelligence, advised by
-                    <a href="https://collegeai.tsinghua.edu.cn/en/People/Full_time_PI/YongchaoChen.htm" target="_blank" rel="noreferrer">Yongchao Chen</a>.
-                    My research interests are self-evolving agents, AI4Math, and optimization.
-                  </p>
-                  <p class="centered profile-links">
-                    <a href="mailto:why0510@tongji.edu.cn">Email</a>
-                    <a href="https://scholar.google.com/citations?user=5u6Oq7YAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Scholar</a>
-                    <a href="https://www.linkedin.com/in/hengyu-wang-b00581406/" target="_blank" rel="noreferrer">LinkedIn</a>
-                    <a href="https://github.com/hengyu0510" target="_blank" rel="noreferrer">Github</a>
-                    <a href="{{ '/about.html' | relative_url }}">About</a>
-                    <a href="https://www.xiaohongshu.com/user/profile/62aa8c18000000001b0255d7" target="_blank" rel="noreferrer">RedNote</a>
-                  </p>
-                </td>
-                <td class="intro-photo-cell">
-                  <a href="{{ '/assets/images/profile.jpg' | relative_url }}">
-                    <img class="profile-photo" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Portrait of Hengyu Wang">
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          {% if site.data.news.size > 0 %}
-          <table class="reference-table section-table" role="presentation">
-            <tbody>
-              <tr>
-                <td>
-                  <h2 id="news" class="section-heading">News</h2>
-                  <ul class="news-scroller" aria-labelledby="news" tabindex="0">
-                    {% assign news_items = site.data.news | sort: 'date' | reverse %}
-                    {% for item in news_items limit: 8 %}
-                    <li>
-                      <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y/%m/%d' }}</time>
-                      <span>{{ item.text | escape }}</span>
-                    </li>
-                    {% endfor %}
-                  </ul>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          {% endif %}
-
-          <table class="reference-table section-table" role="presentation">
-            <tbody>
-              <tr>
-                <td>
-                  <h2 id="researches" class="section-heading">Research (Selected Publications)</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table class="reference-table publication-table" role="presentation">
-            <tbody>
-              {% assign research_posts = site.posts | where: 'column', 'researches' %}
-              {% for post in research_posts %}
-              {% assign research_authors = post.authors | default: 'Hengyu Wang' %}
-              <tr class="publication-row">
-                {% if post.thumbnail %}
-                <td class="publication-thumb-cell">
-                  <div class="one">
-                    {% if post.thumbnail_hover %}
-                    <div class="two">
-                      <video width="160" height="160" muted autoplay loop playsinline>
-                        <source src="{{ post.thumbnail_hover | relative_url }}" type="video/mp4">
-                      </video>
-                    </div>
-                    {% endif %}
-                    <img src="{{ post.thumbnail | relative_url }}" width="160" alt="{{ post.title | escape }} preview">
-                  </div>
-                </td>
-                {% endif %}
-                <td class="publication-copy-cell{% unless post.thumbnail %} publication-copy-cell--full{% endunless %}">
-                  <a href="{{ post.publication_url | default: post.url | relative_url | escape }}" {% if post.publication_url %}target="_blank" rel="noreferrer"{% endif %}>
-                    <papertitle>{{ post.title }}</papertitle>
-                  </a>
-                  <br>
-                  {{ research_authors | replace: 'Hengyu Wang', '<strong>Hengyu Wang</strong>' }}
-                  <br>
-                  <em>{{ post.venue | default: 'Research note' }}</em>
-                </td>
-              </tr>
-              {% endfor %}
-              {% if research_posts.size == 0 %}
-              <tr><td colspan="2"><p>No research records yet.</p></td></tr>
-              {% endif %}
-            </tbody>
-          </table>
-
-          <table class="reference-table section-table" role="presentation">
-            <tbody>
-              <tr>
-                <td>
-                  <h2 id="notes" class="section-heading">Notes</h2>
-                  {% assign note_posts = site.posts | where: 'column', 'notes' %}
-                  {% for post in note_posts %}
-                  {% assign note_title = post.title %}
-                  {% if post.path contains 'From-Adam-to-Muon' %}{% assign note_title = 'From Adam to Muon' %}{% endif %}
-                  {% if post.path contains 'Packingstar-Framework' %}{% assign note_title = 'PackingStar Framework' %}{% endif %}
-                  <p class="list-row">
-                    <span class="list-date">{{ post.date | date: '%Y/%m/%d' }}</span>
-                    <a href="{{ post.url | relative_url }}">{{ note_title }}</a>
-                  </p>
-                  {% endfor %}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table class="reference-table section-table" role="presentation">
-            <tbody>
-              <tr>
-                <td>
-                  <h2 id="daily" class="section-heading">Daily</h2>
-                  {% assign daily_posts = site.posts | where: 'column', 'daily' %}
-                  {% for post in daily_posts %}
-                  {% assign daily_title = post.title %}
-                  {% if post.path contains '2026-04-13-first-post' %}{% assign daily_title = 'My First Post' %}{% endif %}
-                  <p class="list-row">
-                    <span class="list-date">{{ post.date | date: '%Y/%m/%d' }}</span>
-                    <a href="{{ post.url | relative_url }}">{{ daily_title }}</a>
-                  </p>
-                  {% endfor %}
-                  <p class="gallery-note">A few images kept as a visual appendix to the notebook.</p>
-                  <div class="daily-gallery">
-                    <img src="{{ '/assets/hero-slides/1.jpg' | relative_url }}" alt="Campus and daily life photo 1" loading="lazy">
-                    <img src="{{ '/assets/hero-slides/2.jpg' | relative_url }}" alt="Campus and daily life photo 2" loading="lazy">
-                    <img src="{{ '/assets/hero-slides/3.jpg' | relative_url }}" alt="Campus and daily life photo 3" loading="lazy">
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+</script>
+<!-- html-runtime:end -->
+{% endraw %}{% endif %}
+</body>
+</html>
