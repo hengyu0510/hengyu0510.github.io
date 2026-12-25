@@ -78,6 +78,18 @@ footer{padding:32px 0 48px;font-size:13px}
   .js-anim *,.js-anim *::before{animation:none !important;transition:none !important}
   .js-anim main > section{opacity:1;transform:none}
 }
+/* Claude mascot walking left-to-right on top of the song strip; click to switch state */
+html{overflow-x:clip}
+.mascot-track{position:relative;height:0;z-index:5;pointer-events:none}
+.mascot{--m-h:110px;position:absolute;left:0;bottom:0;transform:translate3d(0,calc(var(--m-pad, 0) * var(--m-h) / 220),0);display:block;width:calc(var(--m-h) * 240 / 220);height:var(--m-h);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent}
+.mascot img{display:block;width:100%;height:100%}
+.mascot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){
+  .mascot{--m-h:84px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mascot{left:50%;transform:translate3d(-50%,calc(var(--m-pad, 0) * var(--m-h) / 220),0)}
+}
 </style>
 </head>
 <body>
@@ -102,6 +114,11 @@ footer{padding:32px 0 48px;font-size:13px}
       <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Portrait of Hengyu Wang">
     </figure>
   </header>
+</div>
+<div class="mascot-track">
+  <button id="mascot-btn" class="mascot" type="button" style="--m-pad:25" title="Greeting — click to switch" aria-label="Claude mascot: Greeting. Click to switch animation.">
+    <img id="mascot-img" src="{{ '/assets/mascot/greeting.svg' | relative_url }}" width="120" height="110" alt="">
+  </button>
 </div>
 <div class="marquee" aria-hidden="true">
   <div lang="ja">
@@ -286,6 +303,129 @@ body.editing [data-edit-id]:not([data-note-for]){outline:2px dashed #ed9857;outl
     });
   }, { threshold: 0.12 });
   sections.forEach(function (sec) { io.observe(sec); });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('mascot-btn');
+  var img = document.getElementById('mascot-img');
+  var track = btn && btn.parentNode;
+  if (!btn || !img || !track) return;
+  var base = "{{ '/assets/mascot/' | relative_url }}";
+  var walk = { id: 'walking', label: 'Walking', pad: 25 };
+  var states = [
+    { id: 'greeting', label: 'Greeting', pad: 19, hold: 2.8 },
+    { id: 'thinking', label: 'Thinking', pad: 24, hold: 3.0 },
+    { id: 'reading', label: 'Reading', pad: 24, hold: 3.0 },
+    { id: 'writing', label: 'Writing', pad: 24, hold: 3.0 },
+    { id: 'gag-coffee', label: 'Coffee break', pad: 10, hold: 4.5 },
+    { id: 'gag-dance', label: 'Dancing', pad: 24, hold: 4.5 },
+    { id: 'asleep', label: 'Asleep', pad: 19, hold: 3.2 }
+  ];
+  // Preload SVGs so swaps while walking have no blank frame.
+  [walk].concat(states).forEach(function (s) {
+    var preload = new Image();
+    preload.src = base + s.id + '.svg';
+  });
+
+  var index = 0;
+  var currentId = '';
+  function setSprite(s) {
+    if (currentId === s.id) return;
+    currentId = s.id;
+    btn.style.setProperty('--m-pad', s.pad);
+    btn.title = s.label + ' — click to switch';
+    btn.setAttribute('aria-label', 'Claude mascot: ' + s.label + '. Click to switch animation.');
+    img.src = base + s.id + '.svg';
+  }
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.requestAnimationFrame) {
+    setSprite(states[0]);
+    btn.addEventListener('click', function () {
+      index = (index + 1) % states.length;
+      setSprite(states[index]);
+    });
+    return;
+  }
+
+  var WALK_IN = 2.4;
+  var WALK_OUT = 2.4;
+  var GAP = 0.5;
+  var phase = 'wait';
+  var phaseStart = null;
+  var actX = 0;
+
+  function place(x) {
+    var s = phase === 'act' ? states[index] : walk;
+    var y = 'calc(' + s.pad + ' * var(--m-h) / 220)';
+    btn.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y + ',0)';
+  }
+
+  btn.addEventListener('click', function () {
+    index = (index + 1) % states.length;
+    var rect = track.getBoundingClientRect();
+    var w = btn.offsetWidth || 120;
+    var mid = (rect.width - w) / 2;
+    actX = phase === 'act' ? actX : mid;
+    phase = 'act';
+    phaseStart = performance.now();
+    btn.style.visibility = 'visible';
+    setSprite(states[index]);
+    place(actX);
+  });
+
+  function frame(now) {
+    if (phaseStart === null) phaseStart = now;
+    var t = (now - phaseStart) / 1000;
+    var width = track.clientWidth || document.documentElement.clientWidth;
+    var w = btn.offsetWidth || 120;
+    var mid = (width - w) / 2;
+
+    if (phase === 'wait') {
+      btn.style.visibility = 'hidden';
+      setSprite(walk);
+      place(-w - 8);
+      if (t >= 0.4) { phase = 'walkIn'; phaseStart = now; }
+    } else if (phase === 'walkIn') {
+      var uIn = Math.min(1, t / WALK_IN);
+      btn.style.visibility = 'visible';
+      setSprite(walk);
+      place(-w + (mid + w) * uIn);
+      if (uIn >= 1) {
+        actX = mid;
+        phase = 'act';
+        phaseStart = now;
+        setSprite(states[index]);
+        place(actX);
+      }
+    } else if (phase === 'act') {
+      setSprite(states[index]);
+      place(mid);
+      if (t >= states[index].hold) {
+        actX = mid;
+        phase = 'walkOut';
+        phaseStart = now;
+      }
+    } else if (phase === 'walkOut') {
+      var uOut = Math.min(1, t / WALK_OUT);
+      setSprite(walk);
+      place(actX + (width + 12 - actX) * uOut);
+      if (uOut >= 1) {
+        btn.style.visibility = 'hidden';
+        phase = 'gap';
+        phaseStart = now;
+      }
+    } else if (phase === 'gap') {
+      if (t >= GAP) {
+        index = (index + 1) % states.length;
+        phase = 'walkIn';
+        phaseStart = now;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
