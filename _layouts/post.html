@@ -23,7 +23,14 @@ layout: default
   </nav>
 
   <header class="post-header">
-    {{ page.article_title | default: page.title | prepend: '# ' | markdownify }}
+    {% assign heading = page.article_title | default: page.title %}
+    {% if page.column == 'daily' and heading contains '：' %}
+      {% assign parts = heading | split: '：' %}
+      {% assign main_title = parts | first %}
+      {% assign subtitle = heading | remove_first: main_title | remove_first: '：' %}
+      {% assign heading = main_title | append: ' <span class="post-subtitle">' | append: subtitle | append: '</span>' %}
+    {% endif %}
+    {{ heading | prepend: '# ' | markdownify }}
     <time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y/%m/%d' }}</time>
   </header>
 
